@@ -1,0 +1,161 @@
+#include <iostream>
+using namespace std;
+struct node
+{
+    string task;
+    int completed;
+    node *link;
+};
+
+class list
+{
+private:
+    node *start, *cur, *temp;
+
+public:
+    list()
+    {
+        start = NULL;
+    }
+    void add()
+    {
+        if (start == NULL)
+        {
+            start = new node;
+            cout << "Enter task: ";
+            cin >> start->task;
+            start->completed = 0;
+            start->link = NULL;
+        }
+        else
+        {
+            cur = start;
+            while (cur->link != NULL)
+                cur = cur->link;
+
+            temp = new node;
+            cout << "Enter task: ";
+            cin >> temp->task;
+            temp->completed = 0;
+            temp->link = NULL;
+            cur->link = temp;
+        }
+    }
+    void display()
+    {
+        cur = start;
+        int i = 1;
+
+        while (cur != NULL)
+        {
+            cout << i << ". " << cur->task;
+
+            if (cur->completed == 1)
+                cout << " Completed\n";
+            else
+                cout << " Pending\n";
+
+            cur = cur->link;
+            i++;
+        }
+    }
+    void complete()
+    {
+        int pos;
+        cout << "Enter task number: ";
+        cin >> pos;
+
+        cur = start;
+        for (int i = 1; i < pos; i++)
+            cur = cur->link;
+
+        cur->completed = 1;
+    }
+    void del()
+    {
+        int pos;
+        cout << "Enter task number to delete: ";
+        cin >> pos;
+
+        if (pos == 1)
+        {
+            temp = start;
+            start = start->link;
+            delete temp;
+        }
+        else
+        {
+            cur = start;
+            for (int i = 1; i < pos - 1; i++)
+                cur = cur->link;
+
+            temp = cur->link;
+            cur->link = temp->link;
+            delete temp;
+        }
+    }
+    void update()
+    {
+        int pos;
+        cout << "Enter task number to update: ";
+        cin >> pos;
+
+        cur = start;
+        for (int i = 1; i < pos; i++)
+            cur = cur->link;
+
+        cout << "Enter new task: ";
+        cin >> cur->task;
+    }
+
+    void search()
+    {
+        string key;
+        cout << "Enter task to search: ";
+        cin >> key;
+
+        cur = start;
+        while (cur != NULL)
+        {
+            if (cur->task == key)
+            {
+                cout << "Task found\n";
+                return;
+            }
+            cur = cur->link;
+        }
+        cout << "Task not found\n";
+    }
+};
+int main()
+{
+    list obj;
+    int ch;
+    do
+    {
+        cout << "\n1. Add Task";
+        cout << "\n2. Display Tasks";
+        cout << "\n3. Mark Task Completed";
+        cout << "\n4. Delete Task";
+        cout << "\n5. Update Task";
+        cout << "\n6. Search Task";
+        cout << "\n7. Exit";
+        cout << "\nEnter choice: ";
+        cin >> ch;
+
+        switch (ch)
+        {
+        case 1: obj.add(); break;
+        case 2: obj.display(); break;
+        case 3: obj.complete(); break;
+        case 4: obj.del(); break;
+        case 5: obj.update(); break;
+        case 6: obj.search(); break;
+        case 7: cout << "Exit\n"; break;
+        default: cout << "Invalid choice\n";
+        }
+    }
+    while (ch != 7);
+
+    return 0;
+}
